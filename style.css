@@ -13,11 +13,13 @@ body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     color: white;
 }
-.login_container{
+
+.login_container {
     overflow: hidden;
     padding: 2px;
     border-radius: 20px;
 }
+
 .box {
     position: relative;
     background: #25262d;
@@ -32,26 +34,23 @@ body {
 .box::before {
     content: "";
     background: conic-gradient(from 0deg,
-            #f62058,
-            #ffff0000,
-            #ffff0000,
-            #6ff5f9,
-            #0080ff00,
-            #0080ff00,
-            #f62058,
-            #ffff0000,
-            #ffff0000,
-            #6ff5f9,
-            #0080ff00,
-            #0080ff00);
+            #f62058 0deg 20deg,
+            transparent 40deg 90deg,
+            #6ff5f9 90deg 110deg,
+            transparent 130deg 180deg,
+            #f62058 180deg 200deg,
+            transparent 220deg 270deg,
+            #6ff5f9 270deg 290deg,
+            transparent 310deg 360deg);
     position: absolute;
-    width: 250%;
-    height: 250%;
+    width: 180%;
+    height: 180%;
     animation: rotating 4s linear infinite;
     animation-delay: -1s;
     top: 50%;
     left: 50%;
     z-index: -1;
+    border-radius: 50%;
 }
 
 .box::after {
@@ -63,11 +62,16 @@ body {
 }
 
 @keyframes rotating {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }
 
-.form_wrapper{
+.form_wrapper {
     height: 100%;
     width: 100%;
     padding: 30px;
@@ -77,20 +81,22 @@ body {
 }
 
 .login-form {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: all 0.5s ease;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
 }
 
 /* when box is hovered */
 .box:hover {
-  padding-bottom: 40px; /* optional extra space */
+    padding-bottom: 40px;
+    /* optional extra space */
 }
 
 .box:hover .login-form {
-  max-height: 500px; /* big enough for content */
-  opacity: 1;
+    max-height: 500px;
+    /* big enough for content */
+    opacity: 1;
 }
 
 .login-title {
@@ -140,7 +146,7 @@ body {
 .login-btn {
     width: 100%;
     padding: 15px;
-    background:  #3bf0fb;
+    background: #3bf0fb;
     border: none;
     border-radius: 25px;
     color: rgb(0, 0, 0);
@@ -152,7 +158,7 @@ body {
 }
 
 .login-btn:hover {
-    background:#0080ff;
+    background: #0080ff;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(0, 255, 255, 0.4);
 }
@@ -199,4 +205,3 @@ body {
         opacity: 0.2;
     }
 }
-
